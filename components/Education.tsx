@@ -32,15 +32,22 @@ export default function Education() {
           My academic journey and achievements.
         </p>
 
-        <div className="space-y-8">
+        <div className="space-y-8 max-w-5xl mx-auto">
           {education.map((item, index) => (
             <motion.div
-              key={item.degree}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2 }}
-              className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-purple-500 transition"
-            >
+  key={item.degree}
+  initial={{ opacity: 0, y: 40 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  whileHover={{
+    y: -10,
+    scale: 1.02,
+  }}
+  transition={{
+    delay: index * 0.2,
+    duration: 0.3,
+  }}
+  className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-purple-500 hover:shadow-xl hover:shadow-purple-500/20"
+>
               <h3 className="text-2xl font-bold">
                 {item.degree}
               </h3>

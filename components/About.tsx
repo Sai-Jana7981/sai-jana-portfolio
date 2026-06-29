@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Image from "next/image";
 
 export default function About() {
@@ -8,17 +11,32 @@ export default function About() {
     >
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
 
-        {/* Left Side - Image */}
+       {/* Left Side - Image */}
         <div className="flex justify-center">
-          <div className="w-80 h-80 rounded-3xl overflow-hidden border-2 border-cyan-500 shadow-2xl shadow-cyan-500/20">
-            <Image
-              src="/images/profile.jpg"
-              alt="Sai Jana"
-              width={400}
-              height={400}
-              className="w-full h-full object-cover"
-            />
-          </div>
+            <motion.div
+                whileHover={{
+                    scale: 1.05,
+                }}
+                animate={{
+                      y: [0, -15, 0],
+                }}
+                transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    }}
+                className="w-80 h-80 rounded-3xl overflow-hidden
+               border-2 border-cyan-500
+               shadow-2xl shadow-cyan-500/20"
+            >
+        <Image
+            src="/images/profile.jpg"
+            alt="Sai Jana"
+            width={400}
+            height={400}
+            className="w-full h-full object-cover"
+        />
+        </motion.div>
         </div>
 
         {/* Right Side - Content */}
@@ -42,22 +60,34 @@ export default function About() {
           {/* Stats */}
           <div className="grid grid-cols-3 gap-6">
 
-            <div className="bg-zinc-900 p-6 rounded-2xl text-center">
-              <h3 className="text-3xl font-bold text-cyan-400">9.4</h3>
-              <p className="text-gray-400 mt-2">CGPA</p>
-            </div>
+  <motion.div
+    whileHover={{ y: -10, scale: 1.05 }}
+    transition={{ duration: 0.2 }}
+    className="bg-zinc-900 p-6 rounded-2xl text-center border border-transparent hover:border-cyan-500"
+  >
+    <h3 className="text-3xl font-bold text-cyan-400">9.4</h3>
+    <p className="text-gray-400 mt-2">CGPA</p>
+  </motion.div>
 
-            <div className="bg-zinc-900 p-6 rounded-2xl text-center">
-              <h3 className="text-3xl font-bold text-purple-400">1+</h3>
-              <p className="text-gray-400 mt-2">Years Exp.</p>
-            </div>
+  <motion.div
+    whileHover={{ y: -10, scale: 1.05 }}
+    transition={{ duration: 0.2 }}
+    className="bg-zinc-900 p-6 rounded-2xl text-center border border-transparent hover:border-purple-500"
+  >
+    <h3 className="text-3xl font-bold text-purple-400">1+</h3>
+    <p className="text-gray-400 mt-2">Years Exp.</p>
+  </motion.div>
 
-            <div className="bg-zinc-900 p-6 rounded-2xl text-center">
-              <h3 className="text-3xl font-bold text-green-400">5+</h3>
-              <p className="text-gray-400 mt-2">Projects</p>
-            </div>
+  <motion.div
+    whileHover={{ y: -10, scale: 1.05 }}
+    transition={{ duration: 0.2 }}
+    className="bg-zinc-900 p-6 rounded-2xl text-center border border-transparent hover:border-green-500"
+  >
+    <h3 className="text-3xl font-bold text-green-400">5+</h3>
+    <p className="text-gray-400 mt-2">Projects</p>
+  </motion.div>
 
-          </div>
+</div>
         </div>
       </div>
     </section>

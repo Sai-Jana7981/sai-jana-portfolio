@@ -2,31 +2,35 @@
 
 import { motion } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import Image from "next/image";
 
 const projects = [
   {
     title: "Personal Finance Tracker",
-    tech: "Java, Spring Boot, PostgreSQL, REST API",
+    image: "/projects/finance.png",
+    tech: ["Java", "Spring Boot", "PostgreSQL"],
     description:
-      "A full-stack application to manage income, expenses, savings, and financial reports with category-wise tracking.",
+      "A full-stack application to manage income, expenses, and savings.",
     github: "#",
     demo: "#",
   },
 
   {
     title: "Chain of Trust",
-    tech: "Blockchain, Solidity, Ethereum, JavaScript",
+    image: "/projects/blockchain.png",
+    tech: ["Solidity", "Ethereum", "JavaScript"],
     description:
-      "A blockchain-based solution for brand protection and counterfeit product identification using smart contracts.",
+      "A blockchain solution for counterfeit product identification.",
     github: "#",
     demo: "#",
   },
 
   {
-    title: "Sai_Jana Portfolio",
-    tech: "Next.js, Tailwind CSS, Framer Motion",
+    title: "Sai Jana Portfolio",
+    image: "/projects/portfolio.png",
+    tech: ["Next.js", "Tailwind", "Framer Motion"],
     description:
-      "A modern portfolio website with animations, responsive design, and interactive sections.",
+      "My personal portfolio with animations and responsive design.",
     github: "#",
     demo: "#",
   },
@@ -57,18 +61,42 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.2 }}
               whileHover={{
-                y: -10,
-              }}
-              className="bg-zinc-900 border border-zinc-800 rounded-3xl p-8 hover:border-cyan-500 transition"
+  y: -12,
+  scale: 1.02,
+}}
+              className="
+  bg-zinc-900
+  border border-zinc-800
+  rounded-3xl
+  p-8
+  hover:border-cyan-500
+  hover:shadow-2xl
+  hover:shadow-cyan-500/20
+  transition-all
+"
             >
-
+            <div className="relative h-48 mb-6 overflow-hidden rounded-2xl">
+  <Image
+    src={project.image}
+    alt={project.title}
+    fill
+    className="object-cover transition duration-500 hover:scale-110"
+  />
+</div>
               <h3 className="text-2xl font-bold mb-4">
                 {project.title}
               </h3>
 
-              <p className="text-cyan-400 text-sm mb-4">
-                {project.tech}
-              </p>
+              <div className="flex flex-wrap gap-2 mb-4">
+  {project.tech.map((item) => (
+    <span
+      key={item}
+      className="px-3 py-1 text-sm bg-cyan-500/20 text-cyan-300 rounded-full"
+    >
+      {item}
+    </span>
+  ))}
+</div>
 
               <p className="text-gray-400 leading-7 mb-8">
                 {project.description}

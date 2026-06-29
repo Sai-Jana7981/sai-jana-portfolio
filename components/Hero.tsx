@@ -2,10 +2,13 @@
 
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
+import Particles from "./Particles";
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-black text-white px-6 overflow-hidden">
+    {/* Particles */}
+  <Particles />
     {/* Cyan Glow */}
     <div className="absolute top-40 left-1/3 w-[500px] h-[500px] bg-cyan-500/25 rounded-full blur-[150px]" />
 
