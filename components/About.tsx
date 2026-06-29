@@ -30,12 +30,14 @@ export default function About() {
                shadow-2xl shadow-cyan-500/20"
             >
         <Image
-            src="/images/profile.jpg"
-            alt="Sai Jana"
-            width={400}
-            height={400}
-            className="w-full h-full object-cover"
-        />
+    src="/images/profile.jpg"
+    alt="Sai Jana"
+    width={400}
+    height={400}
+    priority
+    loading="eager"
+    className="w-full h-full object-cover"
+/>
         </motion.div>
         </div>
 

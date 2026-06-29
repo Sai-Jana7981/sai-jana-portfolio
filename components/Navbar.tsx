@@ -9,6 +9,7 @@ import {
 } from "react-icons/fa";
 
 import { useEffect, useState } from "react";
+
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("about");
