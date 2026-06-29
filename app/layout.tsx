@@ -30,7 +30,10 @@ export const metadata = {
   title: "Sai Jana | Full Stack Java Developer",
   description:
     "Portfolio of Sai Jana, a Full Stack Developer specializing in Java, Spring Boot, React, and modern web technologies.",
-  keywords: [
+  icons: {
+  icon: "/favicon.svg",
+  },
+    keywords: [
     "Sai Jana",
     "Java Developer",
     "Spring Boot",
