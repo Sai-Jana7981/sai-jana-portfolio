@@ -1,16 +1,32 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  variable: "--font-heading",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-body",
 });
+
+export const metadata: Metadata = {
+  title: "Sai Jana | Full Stack Java Developer",
+  description:
+    "Portfolio of Sai Jana, a Full Stack Developer specializing in Java, Spring Boot, React, and modern web technologies.",
+  keywords: [
+    "Sai Jana",
+    "Java Developer",
+    "Spring Boot",
+    "React",
+    "Full Stack Developer",
+  ],
+  icons: {
+    icon: "/favicon.svg",
+  },
+};
 
 export default function RootLayout({
   children,
@@ -20,24 +36,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="transition-colors duration-500">{children}</body>
+      <body className="transition-colors duration-500">
+        {children}
+      </body>
     </html>
   );
 }
-export const metadata = {
-  title: "Sai Jana | Full Stack Java Developer",
-  description:
-    "Portfolio of Sai Jana, a Full Stack Developer specializing in Java, Spring Boot, React, and modern web technologies.",
-  icons: {
-  icon: "/favicon.svg",
-  },
-    keywords: [
-    "Sai Jana",
-    "Java Developer",
-    "Spring Boot",
-    "React",
-    "Full Stack Developer",
-  ],
-};

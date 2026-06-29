@@ -52,9 +52,12 @@ export default function Hero() {
         </p>
 
         <div className="mt-10 flex flex-col md:flex-row justify-center gap-4">
-          <button className="bg-cyan-500 hover:bg-cyan-600 px-8 py-4 rounded-full font-semibold transition">
-            Hire Me
-          </button>
+          <a
+  href="#contact"
+  className="bg-cyan-500 hover:bg-cyan-600 px-8 py-4 rounded-full font-semibold transition inline-block"
+>
+  Hire Me
+</a>
 
           <a href="/resume/Sai_Jana_Resume.pdf" download className="border border-purple-500 hover:bg-purple-500 px-8 py-4 rounded-full font-semibold transition">
             Download Resume</a>
