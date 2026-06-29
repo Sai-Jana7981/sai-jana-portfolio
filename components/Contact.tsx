@@ -1,91 +1,156 @@
 "use client";
 
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 export default function Contact() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const sendEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    setLoading(true);
+    setStatus("");
+
+    try {
+        console.log(
+      "Service ID:",
+      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID
+    );
+
+    console.log(
+      "Template ID:",
+      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
+    );
+
+    console.log(
+      "Public Key:",
+      process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+    );
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        {
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        },
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+      );
+
+      setStatus("Message sent successfully! 🚀");
+
+      setForm({
+        name: "",
+        email: "",
+        message: "",
+      });
+    } catch (error: any) {
+  console.log("FULL ERROR:", error);
+
+  if (error?.text) {
+    console.log("TEXT:", error.text);
+  }
+
+  if (error?.message) {
+    console.log("MESSAGE:", error.message);
+  }
+
+  setStatus(
+    error?.text ||
+    error?.message ||
+    "Failed to send message ❌"
+  );
+}
+
+    setLoading(false);
+  };
+
   return (
     <section
       id="contact"
-      className="min-h-screen bg-black text-white py-24 px-8"
+      className="min-h-screen bg-[#0a0a0a] text-white py-24 px-8"
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-3xl mx-auto">
 
         <h2 className="text-5xl font-bold text-center mb-4">
           Get In <span className="text-cyan-400">Touch</span>
         </h2>
 
-        <p className="text-gray-400 text-center mb-16">
-          Let's connect and build something amazing together.
+        <p className="text-gray-400 text-center mb-12">
+          Have an opportunity or project in mind? Let's connect!
         </p>
 
-        <motion.div
+        <motion.form
+          onSubmit={sendEmail}
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="bg-zinc-900 border border-zinc-800 rounded-3xl p-10"
+          className="space-y-6"
         >
 
-          <div className="grid md:grid-cols-2 gap-10">
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            value={form.name}
+            onChange={handleChange}
+            required
+            className="w-full bg-zinc-900 p-4 rounded-2xl border border-zinc-800 focus:border-cyan-500 outline-none"
+          />
 
-            {/* Left Side */}
-            <div>
-              <h3 className="text-3xl font-bold mb-6">
-                Contact Information
-              </h3>
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            value={form.email}
+            onChange={handleChange}
+            required
+            className="w-full bg-zinc-900 p-4 rounded-2xl border border-zinc-800 focus:border-cyan-500 outline-none"
+          />
 
-              <div className="space-y-6">
+          <textarea
+            name="message"
+            rows={6}
+            placeholder="Your Message"
+            value={form.message}
+            onChange={handleChange}
+            required
+            className="w-full bg-zinc-900 p-4 rounded-2xl border border-zinc-800 focus:border-cyan-500 outline-none"
+          />
 
-                <div className="flex items-center gap-4">
-                  <FaEnvelope className="text-cyan-400 text-2xl" />
-                  <span>saijana398@gmail.com</span>
-                </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-cyan-500 hover:bg-cyan-600 py-4 rounded-2xl font-semibold transition"
+          >
+            {loading ? "Sending..." : "Send Message"}
+          </button>
 
-                <div className="flex items-center gap-4">
-                  <FaLinkedin className="text-cyan-400 text-2xl" />
-                  <span>linkedin.com/in/sai-jana</span>
-                </div>
+          {status && (
+            <p className="text-center text-green-400 mt-4">
+              {status}
+            </p>
+          )}
 
-                <div className="flex items-center gap-4">
-                  <FaGithub className="text-cyan-400 text-2xl" />
-                  <span>github.com/sai-jana</span>
-                </div>
+        </motion.form>
 
-              </div>
-            </div>
-
-            {/* Right Side */}
-            <form className="space-y-6">
-
-              <input
-                type="text"
-                placeholder="Your Name"
-                className="w-full p-4 rounded-xl bg-zinc-800 outline-none border border-zinc-700 focus:border-cyan-400"
-              />
-
-              <input
-                type="email"
-                placeholder="Your Email"
-                className="w-full p-4 rounded-xl bg-zinc-800 outline-none border border-zinc-700 focus:border-cyan-400"
-              />
-
-              <textarea
-                rows={5}
-                placeholder="Your Message"
-                className="w-full p-4 rounded-xl bg-zinc-800 outline-none border border-zinc-700 focus:border-cyan-400"
-              />
-
-              <button
-                type="submit"
-                className="bg-cyan-500 hover:bg-cyan-600 px-8 py-4 rounded-xl font-semibold transition"
-              >
-                Send Message
-              </button>
-
-            </form>
-
-          </div>
-        </motion.div>
       </div>
     </section>
   );
