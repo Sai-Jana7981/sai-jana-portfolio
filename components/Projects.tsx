@@ -11,8 +11,8 @@ const projects = [
     tech: ["Java", "Spring Boot", "PostgreSQL"],
     description:
       "A full-stack application to manage income, expenses, and savings.",
-    github: "#",
-    demo: "#",
+   github: "https://github.com/Sai-Jana7981",
+demo: "",
   },
 
   {
@@ -21,19 +21,19 @@ const projects = [
     tech: ["Solidity", "Ethereum", "JavaScript"],
     description:
       "A blockchain solution for counterfeit product identification.",
-    github: "#",
-    demo: "#",
+    github: "https://github.com/Sai-Jana7981",
+demo: "",
   },
 
   {
-    title: "Sai Jana Portfolio",
-    image: "/projects/portfolio.png",
-    tech: ["Next.js", "Tailwind", "Framer Motion"],
-    description:
-      "My personal portfolio with animations and responsive design.",
-    github: "#",
-    demo: "#",
-  },
+  title: "Sai Jana Portfolio",
+  image: "/projects/portfolio.png",
+  tech: ["Next.js", "Tailwind", "Framer Motion"],
+  description:
+    "My personal portfolio with animations and responsive design.",
+  github: "https://github.com/Sai-Jana7981/sai-jana-portfolio",
+  demo: "https://sai-jana-portfolio.vercel.app",
+},
 ];
 
 export default function Projects() {
@@ -59,7 +59,10 @@ export default function Projects() {
               key={project.title}
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2 }}
+             transition={{
+  duration: 0.6,
+  delay: index * 0.2,
+}}
               whileHover={{
   y: -12,
   scale: 1.02,
@@ -68,11 +71,12 @@ export default function Projects() {
   bg-zinc-900
   border border-zinc-800
   rounded-3xl
+  overflow-hidden
   p-8
   hover:border-cyan-500
   hover:shadow-2xl
   hover:shadow-cyan-500/20
-  transition-all
+  transition-all duration-500
 "
             >
             <div className="relative h-48 mb-6 overflow-hidden rounded-2xl">
@@ -105,17 +109,18 @@ export default function Projects() {
               <div className="flex gap-4">
 
                 <a
-                  href={project.github}
-                  className="flex items-center gap-2 bg-zinc-800 px-4 py-3 rounded-xl hover:bg-zinc-700 transition"
-                >
+  href={project.github}
+  target="_blank"
+  rel="noopener noreferrer"
+className="flex items-center gap-2 bg-zinc-800 px-4 py-3 rounded-xl hover:bg-zinc-700 hover:scale-105 transition-all duration-300">
                   <FaGithub />
                   GitHub
                 </a>
-
-                <a
-                  href={project.demo}
-                  className="flex items-center gap-2 bg-cyan-500 px-4 py-3 rounded-xl hover:bg-cyan-600 transition"
-                >
+<a
+  href={project.demo}
+  target="_blank"
+  rel="noopener noreferrer"
+className="flex items-center gap-2 bg-cyan-500 px-4 py-3 rounded-xl hover:bg-cyan-600 hover:scale-105 transition-all duration-300">
                   <FaExternalLinkAlt />
                   Live
                 </a>
